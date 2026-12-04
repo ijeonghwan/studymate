@@ -1,0 +1,47 @@
+CREATE TABLE IF NOT EXISTS members (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(30) NOT NULL UNIQUE,
+  password_hash VARCHAR(100) NOT NULL,
+  nickname VARCHAR(40) NOT NULL,
+  daily_goal_minutes INT NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT chk_goal CHECK (daily_goal_minutes BETWEEN 1 AND 1440)
+);
+CREATE TABLE IF NOT EXISTS subjects (
+  id BIGINT PRIMARY KEY,
+  name VARCHAR(50) NOT NULL UNIQUE,
+  description VARCHAR(200) NOT NULL
+);
+CREATE TABLE IF NOT EXISTS study_records (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  member_id BIGINT NOT NULL,
+  subject_id BIGINT NOT NULL,
+  study_date DATE NOT NULL,
+  minutes INT NOT NULL,
+  focus_level INT NOT NULL,
+  memo VARCHAR(1000) NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (member_id) REFERENCES members(id) ON DELETE CASCADE,
+  FOREIGN KEY (subject_id) REFERENCES subjects(id),
+  CONSTRAINT chk_minutes CHECK (minutes BETWEEN 1 AND 1440),
+  CONSTRAINT chk_focus CHECK (focus_level BETWEEN 1 AND 5),
+  INDEX idx_records_owner_date (member_id, study_date)
+);
+CREATE TABLE IF NOT EXISTS posts (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  member_id BIGINT NOT NULL,
+  title VARCHAR(120) NOT NULL,
+  content VARCHAR(5000) NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (member_id) REFERENCES members(id) ON DELETE CASCADE
+);
+CREATE TABLE IF NOT EXISTS comments (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  post_id BIGINT NOT NULL,
+  member_id BIGINT NOT NULL,
+  content VARCHAR(1000) NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (post_id) REFERENCES posts(id) ON DELETE CASCADE,
+  FOREIGN KEY (member_id) REFERENCES members(id) ON DELETE CASCADE,
+  INDEX idx_comments_post (post_id, id)
+);

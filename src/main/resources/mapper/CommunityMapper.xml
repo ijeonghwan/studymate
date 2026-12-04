@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ssafy.studymate.mapper.CommunityMapper">
+<sql id="postJoined">SELECT p.*,m.nickname FROM posts p JOIN members m ON p.member_id=m.id</sql>
+<select id="post" resultType="com.ssafy.studymate.domain.Models$Post"><include refid="postJoined"/> WHERE p.id=#{id}</select>
+<select id="posts" resultType="com.ssafy.studymate.domain.Models$Post"><include refid="postJoined"/> ORDER BY p.id DESC LIMIT #{size} OFFSET #{offset}</select>
+<select id="countPosts" resultType="long">SELECT COUNT(*) FROM posts</select>
+<insert id="insertPost" useGeneratedKeys="true" keyProperty="id">INSERT INTO posts(member_id,title,content) VALUES(#{memberId},#{title},#{content})</insert>
+<update id="updatePost">UPDATE posts SET title=#{title},content=#{content} WHERE id=#{id} AND member_id=#{memberId}</update>
+<delete id="deletePost">DELETE FROM posts WHERE id=#{id} AND member_id=#{memberId}</delete>
+<sql id="commentJoined">SELECT c.*,m.nickname FROM comments c JOIN members m ON c.member_id=m.id</sql>
+<select id="comment" resultType="com.ssafy.studymate.domain.Models$Comment"><include refid="commentJoined"/> WHERE c.id=#{id}</select>
+<select id="comments" resultType="com.ssafy.studymate.domain.Models$Comment"><include refid="commentJoined"/> WHERE c.post_id=#{postId} ORDER BY c.id LIMIT #{size} OFFSET #{offset}</select>
+<select id="countComments" resultType="long">SELECT COUNT(*) FROM comments WHERE post_id=#{postId}</select>
+<insert id="insertComment" useGeneratedKeys="true" keyProperty="id">INSERT INTO comments(post_id,member_id,content) VALUES(#{postId},#{memberId},#{content})</insert>
+<update id="updateComment">UPDATE comments SET content=#{content} WHERE id=#{id} AND member_id=#{memberId}</update>
+<delete id="deleteComment">DELETE FROM comments WHERE id=#{id} AND member_id=#{memberId}</delete>
+</mapper>

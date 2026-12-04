@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ssafy.studymate.mapper.StudyMapper">
+<select id="subjects" resultType="com.ssafy.studymate.domain.Models$Subject">SELECT * FROM subjects ORDER BY id</select>
+<select id="subject" resultType="com.ssafy.studymate.domain.Models$Subject">SELECT * FROM subjects WHERE id=#{id}</select>
+<sql id="joined">SELECT r.*,s.name AS subject_name FROM study_records r JOIN subjects s ON r.subject_id=s.id</sql>
+<sql id="filter">
+  WHERE r.member_id=#{memberId}
+  <if test="from != null">AND r.study_date &gt;= #{from}</if>
+  <if test="to != null">AND r.study_date &lt;= #{to}</if>
+</sql>
+<select id="find" resultType="com.ssafy.studymate.domain.Models$StudyRecord"><include refid="joined"/> WHERE r.id=#{id}</select>
+<select id="list" resultType="com.ssafy.studymate.domain.Models$StudyRecord">
+  <include refid="joined"/><include refid="filter"/> ORDER BY r.study_date DESC,r.id DESC LIMIT #{size} OFFSET #{offset}
+</select>
+<select id="count" resultType="long">SELECT COUNT(*) FROM study_records r <include refid="filter"/></select>
+<select id="analysis" resultType="com.ssafy.studymate.domain.Models$StudyRecord"><include refid="joined"/><include refid="filter"/> ORDER BY r.study_date,r.id</select>
+<insert id="insert" useGeneratedKeys="true" keyProperty="id">
+  INSERT INTO study_records(member_id,subject_id,study_date,minutes,focus_level,memo)
+  VALUES(#{memberId},#{subjectId},#{studyDate},#{minutes},#{focusLevel},#{memo})
+</insert>
+<update id="update">
+  UPDATE study_records SET subject_id=#{subjectId},study_date=#{studyDate},minutes=#{minutes},focus_level=#{focusLevel},memo=#{memo}
+  WHERE id=#{id} AND member_id=#{memberId}
+</update>
+<delete id="delete">DELETE FROM study_records WHERE id=#{id} AND member_id=#{memberId}</delete>
+</mapper>

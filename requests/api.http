@@ -1,0 +1,119 @@
+@base = http://localhost:8080
+@csrf = PASTE_TOKEN_FROM_FIRST_RESPONSE
+@recordId = 1
+@postId = 1
+@commentId = 1
+
+### 동일 클라이언트의 쿠키 저장소를 유지하세요. 응답 token을 위 csrf에 복사합니다.
+GET {{base}}/api/auth/csrf
+
+### 회원가입
+POST {{base}}/api/members
+Content-Type: application/json
+X-CSRF-TOKEN: {{csrf}}
+
+{"username":"student01","password":"study1234!","nickname":"공부왕","dailyGoalMinutes":120}
+
+### 로그인
+POST {{base}}/api/auth/login
+Content-Type: application/json
+X-CSRF-TOKEN: {{csrf}}
+
+{"username":"student01","password":"study1234!"}
+
+### 내 정보
+GET {{base}}/api/members/me
+
+### 프로필 수정
+PUT {{base}}/api/members/me
+Content-Type: application/json
+X-CSRF-TOKEN: {{csrf}}
+
+{"nickname":"꾸준한학생","dailyGoalMinutes":90}
+
+### 과목 목록
+GET {{base}}/api/subjects
+
+### 학습 기록 작성 (날짜를 오늘/과거 날짜로 변경)
+POST {{base}}/api/study-records
+Content-Type: application/json
+X-CSRF-TOKEN: {{csrf}}
+
+{"subjectId":1,"studyDate":"2026-11-13","minutes":90,"focusLevel":4,"memo":"Java 컬렉션 복습"}
+
+### 기록 목록
+GET {{base}}/api/study-records?page=0&size=20
+
+### 상세 (생성 응답의 id를 recordId로 지정)
+GET {{base}}/api/study-records/{{recordId}}
+
+### 수정
+PUT {{base}}/api/study-records/{{recordId}}
+Content-Type: application/json
+X-CSRF-TOKEN: {{csrf}}
+
+{"subjectId":2,"studyDate":"2026-11-13","minutes":120,"focusLevel":5,"memo":"Spring MVC 흐름 정리"}
+
+### 분석
+GET {{base}}/api/study-analysis?from=2026-11-13&to=2026-11-13
+
+### 게시글 작성
+POST {{base}}/api/posts
+Content-Type: application/json
+X-CSRF-TOKEN: {{csrf}}
+
+{"title":"나의 복습 방법","content":"배운 내용을 3줄로 정리합니다."}
+
+### 게시글 목록
+GET {{base}}/api/posts
+
+### 댓글 작성
+POST {{base}}/api/posts/{{postId}}/comments
+Content-Type: application/json
+X-CSRF-TOKEN: {{csrf}}
+
+{"content":"좋은 방법이네요!"}
+
+### 댓글 수정
+PUT {{base}}/api/posts/{{postId}}/comments/{{commentId}}
+Content-Type: application/json
+X-CSRF-TOKEN: {{csrf}}
+
+{"content":"오늘부터 적용해 볼게요."}
+
+### 댓글 삭제
+DELETE {{base}}/api/posts/{{postId}}/comments/{{commentId}}
+X-CSRF-TOKEN: {{csrf}}
+
+### 게시글 삭제
+DELETE {{base}}/api/posts/{{postId}}
+X-CSRF-TOKEN: {{csrf}}
+
+### 기록 삭제
+DELETE {{base}}/api/study-records/{{recordId}}
+X-CSRF-TOKEN: {{csrf}}
+
+### 로그아웃 (이후 토큰 재발급)
+POST {{base}}/api/auth/logout
+X-CSRF-TOKEN: {{csrf}}
+
+### 탈퇴 (다시 CSRF 발급 및 로그인 후 실행)
+DELETE {{base}}/api/members/me
+X-CSRF-TOKEN: {{csrf}}
+
+### AI 키 설정 상태 (세션 로그인 후 실행)
+GET {{base}}/api/ai/status
+
+### GMS AI 분석 (기록이 있는 날짜로 수정; 서버 GMS_KEY 설정 필요)
+POST {{base}}/api/ai/weekly-review
+Content-Type: application/json
+X-CSRF-TOKEN: {{csrf}}
+
+{"from":"2026-11-13","to":"2026-11-13"}
+
+### GMS AI 계획 (시작일을 오늘/미래로 수정)
+POST {{base}}/api/ai/study-plan
+Content-Type: application/json
+X-CSRF-TOKEN: {{csrf}}
+
+{"startDate":"2026-11-13","days":3,"dailyMinutes":90,"subjectIds":[1,2]}

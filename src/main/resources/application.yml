@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: studymate
+  profiles:
+    default: demo
+  sql:
+    init:
+      mode: always
+      encoding: UTF-8
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+server:
+  port: ${PORT:8080}
+  servlet:
+    session:
+      timeout: 30m
+      cookie:
+        http-only: true
+        same-site: lax
+        secure: ${COOKIE_SECURE:false}
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: alpha
+app:
+  cors-origins: ${CORS_ORIGINS:http://localhost:5173,http://localhost:3000}
+  ai:
+    api-key: ${GMS_KEY:${GMS_API_KEY:}}
+    base-url: ${GMS_BASE_URL:https://gms.ssafy.io/gmsapi/api.openai.com/v1}
+    model: ${GMS_MODEL:gpt-6.1-sol}
+    connect-timeout-seconds: ${GMS_CONNECT_TIMEOUT_SECONDS:5}
+    timeout-seconds: ${GMS_TIMEOUT_SECONDS:60}
+    max-output-tokens: ${GMS_MAX_OUTPUT_TOKENS:4096}
+    requests-per-minute: ${GMS_REQUESTS_PER_MINUTE:5}
+    max-concurrent-requests: ${GMS_MAX_CONCURRENT_REQUESTS:2}
