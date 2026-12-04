@@ -1,8 +1,7 @@
 # StudyMate — 학습 기록 기반 맞춤형 학습 코칭
 
 공부한 과목, 시간, 집중도를 기록하고 목표 달성률을 확인하는 Spring Boot REST API 프로젝트입니다.
-제공된 과제의 **식단 관리·분석**을 **학습 기록 관리·분석**으로 바꿨습니다.
-화면 개발이 아닌 백엔드 과제이므로 별도 JSP/프론트엔드 없이 Swagger UI로 시연합니다.
+SSAFY 교육과정에서 진행한 백엔드 프로젝트로, 별도 JSP/프론트엔드 없이 Swagger UI로 시연합니다.
 
 > **GitHub 저장소 안내**: 용량 문제로 빌드된 `app/studymate.jar`(약 34MB)는 저장소에 넣지 않았습니다. 아래 명령으로 먼저 빌드한 뒤 실행하세요.
 >
@@ -24,7 +23,7 @@ java -jar app/studymate.jar --spring.profiles.active=demo
 4. 브라우저에서 <http://localhost:8080/swagger-ui/index.html>을 엽니다.
 
 데모 모드는 H2 파일 DB를 사용합니다. 데이터는 실행 폴더의 `data/`에 저장되며 재시작 후에도 남습니다.
-과제의 MySQL 요구사항을 확인할 때는 아래 MySQL 모드로 실행하세요. H2와 MySQL은 각각 독립된 데이터입니다.
+MySQL로 실행하려면 아래 MySQL 모드를 사용하세요. H2와 MySQL은 각각 독립된 데이터입니다.
 미리 만든 회원은 없습니다. 아래 순서대로 직접 가입합니다.
 
 ## Swagger 시연 순서
