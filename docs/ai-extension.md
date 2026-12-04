@@ -2,7 +2,7 @@
 
 ## 연결 규격
 
-사용자가 제공한 GMS 호출 예제를 기준으로 구현했습니다.
+GMS의 Responses API 호출 규격을 기준으로 구현했습니다.
 
 - URL: `https://gms.ssafy.io/gmsapi/api.openai.com/v1/responses`
 - 인증: `Authorization: Bearer ${GMS_KEY}`

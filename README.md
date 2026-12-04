@@ -66,11 +66,10 @@ MySQL로 실행하려면 아래 MySQL 모드를 사용하세요. H2와 MySQL은 
 
 **범위:** 팔로우 및 챌린지는 이번 구현에 포함하지 않았습니다. 기본 분석은 규칙 기반이며,
 별도 AI API는 GMS를 호출합니다. GMS 키가 없어도 기존 회원·기록·게시판·기본 분석은 동작합니다.
-원문 식단 필수 기능을 그대로 충족한 프로젝트가 아니라, 사용자의 요청에 따라 주제를 변경한 대응 프로젝트입니다.
 
 ## GMS AI 사용하기
 
-사용자가 제공한 예제와 동일하게 `POST https://gms.ssafy.io/gmsapi/api.openai.com/v1/responses`,
+`POST https://gms.ssafy.io/gmsapi/api.openai.com/v1/responses`,
 모델 `gpt-6.1-sol`, `Authorization: Bearer GMS_KEY`를 사용합니다.
 
 **Windows 간편 실행:** JDK 17 이상을 설정한 다음, 프로젝트 폴더에서 아래 명령을 실행합니다.
